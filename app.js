@@ -115,7 +115,7 @@
     var total = UNIT.lessons.length;
     var done = UNIT.lessons.filter(function (l) { return isDone(l.id); }).length;
     var pct = total ? Math.round((done / total) * 100) : 0;
-    chip.hidden = false;
+    chip.hidden = pct === 0;
     $("#progressText").textContent = ar(pct) + "٪";
     var fg = $("#ringFg");
     if (fg) fg.style.strokeDashoffset = String(97.4 - (97.4 * pct) / 100);
@@ -286,9 +286,14 @@
 
   /* ---------- helpers ---------- */
   function inline(text) {
-    return esc(text).replace(/\[\[([^\]]+)\]\]/g, function (m, inner) {
+    var out = esc(text).replace(/\[\[([^\]]+)\]\]/g, function (m, inner) {
       return '<span class="ltr-inline" dir="ltr">' + inner + '</span>';
     });
+    // أي حرف لاتيني لوحده (زي G أو J) بيتحط في سبان مستقل عشان مايتلخبطش مع العربي
+    out = out.replace(/(^|[\s(«"'])([A-Za-z])(?=[\s)».,:،؛!?"']|$)/g, function (m, pre, ch) {
+      return pre + '<span class="ltr-inline" dir="ltr">' + ch + '</span>';
+    });
+    return out;
   }
 
   function titleHTML(t) {
@@ -514,9 +519,9 @@
     (b.items || []).forEach(function (it) {
       var row = el("div", "mis-row");
       row.innerHTML =
-        '<div class="mis-pair"><span class="mis-bad"><span class="tag">غلط</span>' + esc(it.bad) + '</span>' +
-        '<span class="mis-good"><span class="tag">صح</span>' + esc(it.good) + '</span></div>' +
-        '<p class="mis-why">' + esc(it.why) + '</p>';
+        '<div class="mis-pair"><span class="mis-bad"><span class="tag">غلط</span>' + inline(it.bad) + '</span>' +
+        '<span class="mis-good"><span class="tag">صح</span>' + inline(it.good) + '</span></div>' +
+        '<p class="mis-why">' + inline(it.why) + '</p>';
       list.appendChild(row);
     });
     return w;
@@ -529,14 +534,14 @@
     (b.items || []).forEach(function (it, qi) {
       var q = el("div", "q open");
       q.innerHTML =
-        '<button type="button" class="q-head"><span class="qn">' + ar(qi + 1) + '</span><span class="qt">' + esc(it.q) + '</span><span class="caret">▾</span></button>' +
+        '<button type="button" class="q-head"><span class="qn">' + ar(qi + 1) + '</span><span class="qt">' + inline(it.q) + '</span><span class="caret">▾</span></button>' +
         '<div class="q-body"><div class="opts"></div><p class="q-why" hidden></p></div>';
       var opts = q.querySelector(".opts");
       var answered = false;
       (it.opts || []).forEach(function (opt, oi) {
         var btn = el("button", "opt");
         btn.type = "button";
-        btn.innerHTML = '<span class="opt-k">' + ar(oi + 1) + '</span><span dir="auto">' + esc(opt) + '</span>';
+        btn.innerHTML = '<span class="opt-k">' + ar(oi + 1) + '</span><span dir="auto">' + inline(opt) + '</span>';
         btn.addEventListener("click", function () {
           if (answered) return;
           answered = true;
@@ -549,7 +554,7 @@
           var why = q.querySelector(".q-why");
           why.hidden = false;
           why.className = "q-why " + (ok ? "ok" : "bad");
-          why.innerHTML = '<strong>' + (ok ? "صح" : "لأ") + ':</strong> ' + esc(it.why);
+          why.innerHTML = '<strong>' + (ok ? "صح" : "لأ") + ':</strong> ' + inline(it.why);
         });
         opts.appendChild(btn);
       });
@@ -653,7 +658,7 @@
       var q = el("div", "block qx");
       q.id = "q-" + i;
       q.innerHTML =
-        '<div class="qx-h"><span class="qx-n">' + ar(i + 1) + '</span><p>' + esc(it.q) + '</p></div>' +
+        '<div class="qx-h"><span class="qx-n">' + ar(i + 1) + '</span><p>' + inline(it.q) + '</p></div>' +
         '<div class="opts"></div>';
       var opts = q.querySelector(".opts");
       it.opts.forEach(function (opt, oi) {
@@ -779,10 +784,10 @@
         var row = el("div", "rev-row");
         var pickTxt = w.pick == null ? "مجاوبتش" : w.it.opts[w.pick];
         row.innerHTML =
-          '<p class="rev-q"><span class="rev-n">' + ar(w.i + 1) + '</span>' + esc(w.it.q) + '</p>' +
-          '<p class="rev-line bad"><span class="tag">إجابتك</span>' + esc(pickTxt) + '</p>' +
-          '<p class="rev-line good"><span class="tag">الصح</span>' + esc(w.it.opts[w.it.a]) + '</p>' +
-          '<p class="rev-why">' + esc(w.it.why) + '</p>';
+          '<p class="rev-q"><span class="rev-n">' + ar(w.i + 1) + '</span>' + inline(w.it.q) + '</p>' +
+          '<p class="rev-line bad"><span class="tag">إجابتك</span>' + inline(pickTxt) + '</p>' +
+          '<p class="rev-line good"><span class="tag">الصح</span>' + inline(w.it.opts[w.it.a]) + '</p>' +
+          '<p class="rev-why">' + inline(w.it.why) + '</p>';
         list.appendChild(row);
       });
       rev.appendChild(list);

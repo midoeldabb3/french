@@ -515,7 +515,7 @@ html.anim-on .eq .formula.will-anim.in .tok{opacity:1;transform:none}
   .brand-text small{font-size:10px}
   .progress-chip{gap:4px;font-size:11px}
 }
-@media(max-width:370px){.progress-chip span{display:none}.brand-text small{display:none}}
+@media(max-width:370px){.progress-chip span{display:inline;font-size:11px}.progress-chip .ring{width:22px;height:22px}.brand-text small{display:none}}
 
 /* ===== exam ===== */
 .exam-top{padding:18px 0 4px}
