@@ -255,12 +255,12 @@ window.BJ_DATA = {
     "why": "vingt = ڤان — الـg والـt ساكتين."
    },
    {
-    "q": "«اسمي محمد» بالفرنساوي إيه؟",
+    "q": "«اسمي كريم» بالفرنساوي إيه؟",
     "opts": [
-     "Je suis Mohamed",
-     "Je m'appelle Mohamed",
-     "J'ai Mohamed",
-     "Moi Mohamed"
+     "Je suis Karim",
+     "Je m'appelle Karim",
+     "J'ai Karim",
+     "Moi Karim"
     ],
     "a": 1,
     "why": "Je m'appelle = اسمي. وJe suis = أنا (وصف)."
@@ -268,7 +268,7 @@ window.BJ_DATA = {
    {
     "q": "حد قالك «Comment ça va ?» — ترد بإيه؟",
     "opts": [
-     "Je m'appelle Mohamed.",
+     "Je m'appelle Karim.",
      "Ça va bien, merci.",
      "Au revoir !",
      "S'il vous plaît."
@@ -477,7 +477,7 @@ window.BJ_DATA = {
      "h": "خمس حروف اسمهم مش زي الإنجليزي خالص",
      "items": [
       "E اسمه «أُو» مش «إي». G اسمه «ژي» قصيرة (مش «جي»). J اسمه «ژي» بإيه واضحة في الآخر. R اسمه «إغ» مش «آر». U اسمه «إو» مش «يو».",
-      "دي أكتر حاجة بتفضح المبتدئ لما يتهجّى اسمه. لو اسمك محمد: M-O-H-A-M-E-D = «إم، أو، آش، آ، إم، أُو، دي». جرّبها بصوت عالي."
+      "دي أكتر حاجة بتفضح المبتدئ لما يتهجّى اسمه. لو اسمك كريم: K-A-R-I-M = «كا، آ، إغ، إي، إم». جرّبها بصوت عالي."
      ]
     },
     {
@@ -1303,9 +1303,9 @@ window.BJ_DATA = {
       },
       {
        "who": "A",
-       "fr": "Je m'appelle Mohamed. Et toi ?",
-       "say": "ژُ مابيل محمد. إيه توا؟",
-       "ar": "اسمي محمد. وإنت؟"
+       "fr": "Je m'appelle Karim. Et toi ?",
+       "say": "ژُ مابيل كريم. إيه توا؟",
+       "ar": "اسمي كريم. وإنت؟"
       },
       {
        "who": "B",
@@ -1436,12 +1436,12 @@ window.BJ_DATA = {
        "why": "vingt = ٢٠، وبتتنطق «ڤان»."
       },
       {
-       "q": "«اسمي محمد» بالفرنساوي إيه؟",
+       "q": "«اسمي كريم» بالفرنساوي إيه؟",
        "opts": [
-        "Je suis Mohamed",
-        "Je m'appelle Mohamed",
-        "Moi Mohamed",
-        "J'ai Mohamed"
+        "Je suis Karim",
+        "Je m'appelle Karim",
+        "Moi Karim",
+        "J'ai Karim"
        ],
        "a": 1,
        "why": "Je m'appelle = اسمي. وJe suis = أنا (وصف، زي Je suis égyptien)."
