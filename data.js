@@ -595,7 +595,7 @@ window.BJ_DATA = {
    "video": {
     "status": "ready",
     "title": "فيديو الدرس التاني — الحروف المتحركة",
-    "length": "١:١٥",
+    "length": "١:١٤",
     "src": "videos/lesson-2-voyelles.mp4",
     "poster": "videos/poster-l2.jpg",
     "note": "الصوت الأساسي لكل حرف متحرك، والفرق بين é وè، وu مقابل ou، وإمتى الـe بتتسكت. في الآخر «اختبر نفسك» بإجابته."
@@ -799,7 +799,7 @@ window.BJ_DATA = {
    "video": {
     "status": "ready",
     "title": "فيديو الدرس التالت — الأصوات المركّبة",
-    "length": "١:٣٥",
+    "length": "١:٣٤",
     "src": "videos/lesson-3-sons.mp4",
     "poster": "videos/poster-l3.jpg",
     "note": "on وan وin من الأنف، وبعدهم ou · oi · eau · eu · ch · qu · ill، وفي الآخر جدول بكل المجموعات تقرا منه."
