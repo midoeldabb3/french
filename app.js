@@ -500,6 +500,8 @@
     var w = el("div", "block");
     w.innerHTML = blockHead("num", b.h || "", b.hint || "") + '<div class="num-grid"></div>';
     var grid = w.querySelector(".num-grid");
+    var ncols = Math.max(1, Math.min(12, (b.items || []).length));
+    grid.style.setProperty("--ncols", ncols);
     (b.items || []).forEach(function (it) {
       var card = el("button", "num-card");
       card.type = "button";
