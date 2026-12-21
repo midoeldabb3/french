@@ -9,6 +9,7 @@
   var UNIT = null;      // unit meta
   var EXAM = null;      // exam data
   var LESSONS = {};     // id -> lesson content
+  var U2 = null;        // unit 2 data (window.BJ_DATA2)
   var examTick = null;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -131,6 +132,11 @@
     app.innerHTML = "";
     if (!UNIT) return;
 
+    if (parts[0] === "u2") {
+      if (parts[1]) renderU2Lesson(parts[1]); else renderU2Home();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
     if (parts[0] === "lesson" && parts[1]) {
       renderLesson(parts[1]);
     } else if (parts[0] === "unit") {
@@ -163,7 +169,7 @@
     app.appendChild(hero);
 
     var head = el("div", "section-head");
-    head.innerHTML = '<h2>الوحدات</h2><span>الوحدة الأولى جاهزة · الباقي بعد ما تخلصها</span>';
+    head.innerHTML = '<h2>الوحدات</h2><span>وحدتين جاهزين · الأولى قراءة وتمارين، والتانية فيديو</span>';
     app.appendChild(head);
 
     var grid = el("div", "unit-grid");
@@ -178,13 +184,25 @@
       '</span>';
     grid.appendChild(card);
 
-    var soon = el("div", "unit-card is-soon");
-    soon.innerHTML =
-      '<span class="num">الوحدة التانية</span>' +
-      '<h3>التحيات والتقديم</h3>' +
-      '<p>Bonjour, merci, s\'il vous plaît — أول جمل كاملة وحوارات قصيرة.</p>' +
-      '<span class="meta"><span class="pill soon">قريبًا</span><span>بتتفتح بعد الوحدة الأولى</span></span>';
-    grid.appendChild(soon);
+    if (U2) {
+      var c2 = el("a", "unit-card");
+      c2.href = "#/u2";
+      c2.innerHTML =
+        '<span class="num">' + esc(U2.unit.label) + '</span>' +
+        '<h3>' + esc(U2.unit.title) + '</h3>' +
+        '<p>' + esc(U2.unit.tagline) + '</p>' +
+        '<span class="meta"><span class="pill ready">جاهزة</span><span>' + ar(U2.unit.lessons.length) + ' دروس بفيديو</span>' +
+        '<span class="arrow">ابدأ ←</span></span>';
+      grid.appendChild(c2);
+    } else {
+      var soon = el("div", "unit-card is-soon");
+      soon.innerHTML =
+        '<span class="num">الوحدة التانية</span>' +
+        '<h3>التحيات والتقديم</h3>' +
+        '<p>Bonjour, merci, s\'il vous plaît — أول جمل كاملة وحوارات قصيرة.</p>' +
+        '<span class="meta"><span class="pill soon">قريبًا</span><span>بتتفتح بعد الوحدة الأولى</span></span>';
+      grid.appendChild(soon);
+    }
     app.appendChild(grid);
 
     var how = el("div", "block");
@@ -222,7 +240,8 @@
 
     var list = el("div", "lesson-list");
     UNIT.lessons.forEach(function (l, i) {
-      var a = el("a", "lesson-card");
+      var a = el("a", "u2-card");
+      a.style.cssText = "flex:1 1 260px;min-width:0;width:auto;max-width:360px;display:flex;flex-direction:column";
       a.href = "#/lesson/" + l.id;
       var st = l.video === "ready"
         ? '<span class="pill ready">فيديو جاهز</span>'
@@ -280,6 +299,7 @@
     UNIT = D.unit;
     EXAM = D.exam;
     LESSONS = D.lessons;
+    U2 = window.BJ_DATA2 || null;
     window.addEventListener("hashchange", route);
     route();
   }
@@ -832,6 +852,102 @@
       rev.appendChild(list);
     }
     app.appendChild(rev);
+  }
+
+
+  /* ---------- unit 2 (فيديوهات) ---------- */
+  function renderU2Home() {
+    var app = $("#app");
+    var hero = el("section", "hero");
+    hero.innerHTML =
+      '<span class="kicker"><span class="dot"></span>' + esc(U2.unit.part) + '</span>' +
+      '<h1>' + esc(U2.unit.label) + ' — <em>' + esc(U2.unit.title) + '</em></h1>' +
+      '<p class="lead">' + esc(U2.unit.tagline) + '</p>' +
+      '<div class="hero-meta"><span class="chip"><strong>' + ar(U2.unit.lessons.length) + '</strong> دروس</span>' +
+      '<span class="chip">فيديو لكل درس</span><span class="chip">نطق بالحروف العربية</span></div>';
+    app.appendChild(hero);
+
+    var note = el("div", "block");
+    note.innerHTML = '<div class="explain"><p>' + esc(U2.unit.note) + '</p></div>';
+    app.appendChild(note);
+
+    var head = el("div", "section-head");
+    head.innerHTML = '<h2>دروس الوحدة</h2><span>خمس فيديوهات، بالترتيب</span>';
+    app.appendChild(head);
+
+    var grid = el("div", "u2-grid");
+    grid.style.cssText = "display:flex;flex-direction:row;flex-wrap:wrap;gap:14px;margin:6px 0 22px";
+    U2.unit.lessons.forEach(function (l, i) {
+      var a = el("a", "u2-card");
+      a.style.cssText = "flex:1 1 260px;min-width:0;width:auto;max-width:360px;display:flex;flex-direction:column";
+      a.href = "#/u2/" + l.id;
+      a.innerHTML =
+        '<span class="lnum">' + ar(i + 1) + '</span>' +
+        '<h3>' + esc(l.title) + '</h3>' +
+        '<p>' + esc(l.tagline) + '</p>' +
+        '<span class="lmeta"><span class="pill ready">فيديو</span>' +
+        '<span>' + esc(l.num) + '</span><span>' + esc(l.length) + '</span></span>';
+      grid.appendChild(a);
+    });
+    app.appendChild(grid);
+
+    var back = el("div", "block");
+    back.innerHTML = '<div class="explain"><p><a class="btn-primary" href="#/">ارجع للرئيسية</a> ' +
+      '<a class="btn-ghost" href="#/unit">الوحدة الأولى</a></p></div>';
+    app.appendChild(back);
+  }
+
+  function renderU2Lesson(id) {
+    var app = $("#app");
+    var L = U2.lessons[id];
+    if (!L) {
+      app.innerHTML = '<div class="block"><div class="explain"><p>الدرس مش موجود.</p>' +
+        '<p><a href="#/u2">ارجع للوحدة</a></p></div></div>';
+      return;
+    }
+    var idx = U2.unit.lessons.map(function (l) { return l.id; }).indexOf(id);
+
+    var crumb = el("div", "breadcrumb");
+    crumb.innerHTML = '<a href="#/">الرئيسية</a><span>›</span><a href="#/u2">' + esc(U2.unit.label) + '</a>' +
+      '<span>›</span><span>' + esc(L.num) + '</span>';
+    app.appendChild(crumb);
+
+    var hero = el("section", "lesson-hero");
+    hero.innerHTML =
+      '<span class="kicker">' + esc(L.num) + '</span>' +
+      '<h1>' + esc(L.title) + '</h1>' +
+      '<p class="lead">' + esc(L.tagline) + '</p>' +
+      '<p class="goal"><strong>الهدف:</strong> ' + esc(L.goal) + '</p>';
+    app.appendChild(hero);
+
+    app.appendChild(videoBlock(L.video, L));
+
+    if (L.bullets && L.bullets.length) {
+      var b = el("div", "block");
+      b.innerHTML = '<div class="block-head"><span class="block-ico">' + ico("book") + '</span>' +
+        '<h3>اللي في الفيديو</h3></div><div class="explain">' +
+        L.bullets.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + '</div>';
+      app.appendChild(b);
+    }
+
+    if (L.keys && L.keys.length) {
+      var k = el("div", "block");
+      k.innerHTML = '<div class="block-head"><span class="block-ico">' + ico("sound") + '</span>' +
+        '<h3>الفرنساوي اللي في الدرس</h3></div><div class="explain">' +
+        L.keys.map(function (x) {
+          return '<p><strong dir="ltr">' + esc(x.fr) + '</strong> ' +
+            '<span class="ipa" dir="ltr">[' + esc(x.ipa) + ']</span> — ' + esc(x.ar) + '</p>';
+        }).join("") + '</div>';
+      app.appendChild(k);
+    }
+
+    var nav = el("div", "lesson-nav2");
+    var prev = idx > 0 ? U2.unit.lessons[idx - 1] : null;
+    var next = idx < U2.unit.lessons.length - 1 ? U2.unit.lessons[idx + 1] : null;
+    nav.innerHTML =
+      (prev ? '<a class="nav-prev" href="#/u2/' + prev.id + '">→ ' + esc(prev.num) + '</a>' : '<a class="nav-prev" href="#/u2">→ الوحدة</a>') +
+      (next ? '<a class="nav-next" href="#/u2/' + next.id + '">' + esc(next.num) + ' ←</a>' : '<a class="nav-next" href="#/">الرئيسية ←</a>');
+    app.appendChild(nav);
   }
 
   function stopTick() { if (examTick) { clearInterval(examTick); examTick = null; } }
