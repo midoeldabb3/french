@@ -375,12 +375,49 @@
       '</div>';
 
     if (ready) {
+      var list = (v.playlist && v.playlist.length) ? v.playlist : null;
+      var first = list ? list[0] : { src: v.src || "videos/lesson-1.mp4", poster: v.poster, note: v.note };
+      var plist = "";
+      if (list) {
+        plist = '<div class="vplay" role="tablist" aria-label="فيديوهات الدرس">' +
+          list.map(function (it, i) {
+            return '<button type="button" class="vplay-item' + (i === 0 ? " is-active" : "") +
+              '" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-i="' + i + '">' +
+              '<span class="vplay-t">' + esc(it.title) + '</span>' +
+              '<span class="vplay-m">' + esc(it.length || "") + '</span>' +
+              '</button>';
+          }).join("") + '</div>';
+      }
       wrap.innerHTML = head +
         '<div class="player" id="playerWrap">' +
-        '<video id="lessonVideo" controls playsinline preload="metadata" src="videos/lesson-1.mp4"></video>' +
+        '<video id="lessonVideo" controls playsinline preload="metadata"' +
+        (first.poster ? ' poster="' + esc(first.poster) + '"' : "") +
+        ' src="' + esc(first.src) + '"></video>' +
         '</div>' +
-        '<p class="video-note" id="videoNote">' + esc(v.note || "") + '</p>';
+        plist +
+        '<p class="video-hint-rot">الفيديو أفقي — دوّر الموبايل أو دوس ملء الشاشة عشان تشوف التفاصيل.</p>' +
+        '<p class="video-note" id="videoNote">' + esc(first.note || "") + '</p>';
       var vid = wrap.querySelector("#lessonVideo");
+      if (list) {
+        var btns = wrap.querySelectorAll(".vplay-item");
+        var pick = function (btn) {
+          var it = list[+btn.getAttribute("data-i")];
+          for (var j = 0; j < btns.length; j++) {
+            btns[j].classList.toggle("is-active", btns[j] === btn);
+            btns[j].setAttribute("aria-selected", btns[j] === btn ? "true" : "false");
+          }
+          var note = wrap.querySelector("#videoNote");
+          if (note) note.textContent = it.note || "";
+          if (it.poster) vid.setAttribute("poster", it.poster); else vid.removeAttribute("poster");
+          vid.setAttribute("src", it.src);
+          vid.load();
+          var pr = vid.play();
+          if (pr && pr.catch) pr.catch(function () {});
+        };
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener("click", function () { pick(this); });
+        }
+      }
       vid.addEventListener("error", function () {
         var p = wrap.querySelector("#playerWrap");
         if (p) {

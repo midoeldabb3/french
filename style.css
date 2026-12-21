@@ -936,3 +936,15 @@ html[data-theme="dark"] .lesson-nav2 .nav-next{color:var(--emerald-2)}
 .ltr-part{display:inline-block;font-weight:600;letter-spacing:.2px;white-space:nowrap}
 @media(max-width:430px){.ltr-part{white-space:normal}}
 .ltr-inline{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:600;letter-spacing:.2px}
+
+/* ---------- فيديو: قائمة تشغيل ---------- */
+.player video{aspect-ratio:16/9;object-fit:contain}
+.vplay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.vplay-item{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:10px 13px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);text-align:right;cursor:pointer;transition:border-color .2s var(--ease),background .2s var(--ease)}
+.vplay-item:hover{border-color:color-mix(in srgb,var(--emerald) 45%,var(--line-strong))}
+.vplay-item:focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
+.vplay-item.is-active{border-color:var(--emerald);background:var(--emerald-soft)}
+.vplay-t{font-size:13.5px;font-weight:600;line-height:1.45;min-width:0}
+.vplay-m{flex:0 0 auto;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.video-hint-rot{display:none;margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+@media(max-width:600px){.vplay{grid-template-columns:1fr}.video-hint-rot{display:block}}
